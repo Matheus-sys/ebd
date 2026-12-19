@@ -12,6 +12,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#faf6f1,#151113);--card:light-dark(#fff,#211b1e);--ink:light-dark(#1e171a,#f4edef);--mute:light-dark(#6f6267,#b6a9ae);--line:light-dark(#e9e0e3,#3a3034);--wine:light-dark(#8a1c2b,#9e2a3a);--wtx:light-dark(#8a1c2b,#e47a89);--ok:light-dark(#0d7a6d,#3fc7b4);--okbg:light-dark(#e2f3ef,#123430);--warn:light-dark(#9a5a00,#f2b45c);--warnbg:light-dark(#fdf1dc,#3a2b12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
 button,input,select{font:inherit;color:inherit}
@@ -27,12 +28,13 @@ button{cursor:pointer}
 header{background:var(--wine);color:#fff;padding:14px 0 0}
 header .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 header h1{font-size:22px;font-weight:800;flex:1}
-#quem{font-size:13px;opacity:.9}
+#quem{font-size:13px;opacity:.9;order:3;flex-basis:100%}
+header h1{white-space:nowrap}
 #sair{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:99px;padding:4px 12px;font-size:13px;min-height:32px}
 #sync{font-size:13px;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px}
 nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
 nav:empty{height:12px;margin:0}
-nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:600;opacity:.8;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:600;opacity:.8;min-height:44px;display:flex;align-items:center;white-space:nowrap}
 nav a.on{background:var(--bg);color:var(--ink);opacity:1}
 #aviso{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-weight:500}
 main{padding:18px 0 130px}
@@ -164,6 +166,24 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--bg)}
 .rodape{position:sticky;bottom:-20px;background:var(--card);border-top:1px solid var(--line);padding:10px 0 calc(12px + env(safe-area-inset-bottom));margin:0 -4px -8px}
 .resumo{margin:0 0 8px;font-size:14px;text-align:center}.resumo.alerta{color:var(--wtx);font-weight:700}
 .btn-final{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--ok);color:#fff;font:700 17px Outfit,sans-serif}
+.codigo{font:800 44px/1 Outfit,sans-serif!important;letter-spacing:.3em;text-align:center;padding:14px 12px!important;width:100%}
+.link{background:none;border:0;color:var(--wtx);font-weight:600;text-decoration:underline;padding:8px;min-height:44px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.faixa{display:grid;gap:2px;background:var(--wine);color:#fff;border-radius:16px;padding:14px 16px;text-decoration:none;margin:4px 0 14px}
+.faixa b{font:700 19px Outfit,sans-serif}.faixa span{font-size:14px;opacity:.9}
+.escolha{display:grid;gap:8px;margin:8px 0 14px}
+.esc{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;min-height:56px;cursor:pointer}
+.esc input{width:22px;height:22px;flex:none;accent-color:var(--wine)}
+.esc span,.codc .ct{display:grid}.esc small,.codc small{color:var(--mute);font-size:13px}
+.ate{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-weight:600}
+input[type=time]{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px}
+.cods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.codc{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:8px}
+.codc .num{font:800 40px/1 Outfit,sans-serif;letter-spacing:.2em;color:var(--wtx)}
+.codc .st{margin:0}
+.hist{list-style:none;margin:0;padding:0;display:grid}
+.hist li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hist time{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:10;max-width:calc(100% - 32px)}
 #toast[hidden]{display:none}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
@@ -209,13 +229,19 @@ function mostrarReg(nome,R,extra){
 }
 
 const S={db:null,user:null,uid:null,owner:false,date:ultimoDomingo(),classes:[],alunos:[],aulas:{},ebd:null,prev:null,local:{},
-  sb:null,perfil:null,perfis:[],ok:{c:0,a:0,d:0,p:0},ro:false,ano:String(new Date().getFullYear()),mes:'',salaRel:'',histDocs:null};
+  sb:null,perfil:null,perfis:[],sessao:null,hDia:'',ok:{c:0,a:0,d:0,p:0},ro:false,ano:String(new Date().getFullYear()),mes:'',salaRel:'',histDocs:null};
 let rota='inicio',salaId=null;
 
+/* ---------- código do dia ---------- */
+const hojeSP=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const hora=s=>new Date(s).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const aparelho=()=>{let a=localStorage.getItem('ebd_aparelho');if(!a){a=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);localStorage.setItem('ebd_aparelho',a)}return a};
+let codigoLink=null;
 /* ---------- papéis ---------- */
 const papel=()=>S.perfil?.papel||null;
 const minhas=()=>{const p=papel();if(p==='admin'||p==='secretaria')return S.classes;const ids=S.perfil?.classes||[];return S.classes.filter(c=>ids.includes(c.id))};
 const podeSala=id=>minhas().some(c=>c.id===id);
+const porCodigo=()=>!!papel()&&papel()!=='admin';
 
 /* ---------- dados do dia ---------- */
 const chave=cid=>S.date+'_'+cid;
@@ -250,7 +276,7 @@ async function gravar(k){
 async function salvarTudo(){for(const k of Object.keys(timers)){clearTimeout(timers[k]);await gravar(k)}}
 async function escrever(fn){if(S.ro)return false;sync(1);try{await fn();return true}catch(e){falha(e);return false}finally{sync()}}
 function falha(e){
-  if(e&&e.code==='invalid_argument'){aviso('Seu acesso não permite salvar isso. Fale com o coordenador.')}
+  if(e&&e.code==='invalid_argument'){if(porCodigo())conferirSessao();aviso('Seu acesso não permite salvar isso. Fale com o coordenador.')}
   else if(e&&e.code==='quota_exceeded')aviso('O espaço do banco de dados acabou. Avise o coordenador.');
   else aviso('Não consegui salvar agora. Confira a internet e tente de novo.');
 }
@@ -289,10 +315,10 @@ const app=$('#app');
 const pronto=()=>S.ok.c&&S.ok.a&&S.ok.d&&S.ok.p;
 function navegar(){
   const p=papel(),n=$('#nav');
-  const tabs=p==='admin'?[['inicio','Domingo'],['obreiros','Obreiros'],['relatorios','Relatórios'],['pessoas','Pessoas e salas']]:p==='secretaria'?[['inicio','Domingo']]:p==='representante'?[['inicio',minhas().length===1?'Minha sala':'Minhas salas']]:[];
+  const tabs=p==='admin'?[['inicio','Domingo'],['hoje','Códigos'],['obreiros','Obreiros'],['relatorios','Relatórios'],['historico','Histórico'],['pessoas','Pessoas e salas']]:p==='secretaria'?[['inicio','Domingo']]:p==='representante'?[['inicio',minhas().length===1?'Minha sala':'Minhas salas']]:[];
   const at=rota==='sala'||rota==='resumo'?'inicio':rota;
   n.innerHTML=tabs.map(([h,t])=>`<a href="#${h}" class="${at===h?'on':''}">${esc(t)}</a>`).join('');
-  $('#quem').textContent=p?PAPEIS[p]:'';
+  $('#quem').textContent=p?(S.perfil?.nome?S.perfil.nome+' · ':'')+PAPEIS[p]+(S.sessao?' · até '+hora(S.sessao.encerra_em):''):'';
 }
 function render(){
   navegar();
@@ -304,6 +330,8 @@ function render(){
   if(rota==='relatorios'&&p==='admin')return telaRel();
   if(rota==='pessoas'&&p==='admin')return telaPessoas();
   if(rota==='obreiros'&&p==='admin')return telaObreiros();
+  if(rota==='hoje'&&p==='admin')return telaHoje();
+  if(rota==='historico'&&p==='admin')return telaHist();
   rota='inicio';navegar();telaInicio();
 }
 function refresh(){
@@ -332,7 +360,9 @@ function telaLogin(msg){
     <label>Senha<input type="password" id="lS" autocomplete="current-password" style="width:100%;margin-top:6px"></label>
     <p class="mini" id="lErr" style="color:var(--wtx);margin:0" ${msg?'':'hidden'}>${esc(msg||'')}</p>
     <button class="btn main" type="submit">Entrar</button></form>
-   <p class="mini">O usuário e a senha são criados pelo coordenador da EBD.</p></div>`;
+   <p class="mini">Só a coordenação entra com usuário e senha. Secretária e representantes entram com o código do dia.</p>
+   <p class="mini" style="text-align:center;margin:0"><button class="link" id="irCod">Entrar com o código de hoje</button></p></div>`;
+  $('#irCod').onclick=()=>telaCodigo();
   $('#fLog').onsubmit=async e=>{e.preventDefault();const u=$('#lU').value,p=$('#lS').value,er=$('#lErr');if(!u.trim()||!p)return;
     er.hidden=true;const b=e.target.querySelector('button');b.disabled=true;b.textContent='Entrando…';
     const{error}=await S.sb.auth.signInWithPassword({email:emailDe(u),password:p});
@@ -342,7 +372,7 @@ function telaLogin(msg){
 function telaSetup(){
   $('#nav').innerHTML='';$('#sair').hidden=true;$('#sync').textContent='Primeiro acesso';
   app.innerHTML=`<div class="box" style="max-width:460px;margin:20px auto 0"><h2>Primeiro acesso</h2>
-   <p>Ainda não existe nenhum coordenador. Crie aqui o acesso do coordenador da EBD. Depois, é ele quem cria os acessos da secretária e dos representantes.</p>
+   <p>Ainda não existe nenhum coordenador. Crie aqui o acesso do coordenador da EBD. Depois, ele cadastra a secretária e os representantes, que entram com um código no domingo.</p>
    <form id="fSet" style="display:grid;gap:12px">
     <label>Nome<input type="text" id="sN" autocomplete="name" style="width:100%;margin-top:6px"></label>
     <label>Usuário (sem espaços)<input type="text" id="sU" autocomplete="username" autocapitalize="none" spellcheck="false" style="width:100%;margin-top:6px"></label>
@@ -356,6 +386,40 @@ function telaSetup(){
     const r=await fn({acao:'setup',nome:n,usuario:u,senha:p});if(r.erro){er.textContent=r.erro;er.hidden=false;return}
     const{error}=await S.sb.auth.signInWithPassword({email:emailDe(u),password:p});if(error){telaLogin('Acesso criado. Entre com seu usuário e senha.');return}iniciar()};
 }
+function telaCodigo(msg){
+  msg=msg||sessionStorage.getItem('ebd_msg')||'';sessionStorage.removeItem('ebd_msg');
+  $('#nav').innerHTML='';$('#quem').textContent='';$('#sair').hidden=true;$('#sync').textContent='Desconectado';
+  app.innerHTML=`<div class="box" style="max-width:420px;margin:20px auto 0"><h2>Entrar com o código de hoje</h2>
+   <p class="mini" style="margin-top:0">O coordenador manda o código de 4 números pelo WhatsApp no domingo.</p>
+   <form id="fCod" style="display:grid;gap:12px">
+    <input type="text" id="cod" class="codigo" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" aria-label="Código de 4 números" placeholder="0000">
+    <p class="mini" id="cErr" style="color:var(--wtx);margin:0" ${msg?'':'hidden'}>${esc(msg)}</p>
+    <button class="btn main big" type="submit">Entrar</button></form>
+   <p class="mini" style="text-align:center;margin:8px 0 0"><button class="link" id="irLogin">Sou da coordenação: entrar com usuário e senha</button></p></div>`;
+  const inp=$('#cod'),f=$('#fCod');
+  inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,4);if(inp.value.length===4)f.requestSubmit()};
+  $('#irLogin').onclick=()=>telaLogin();
+  f.onsubmit=async e=>{e.preventDefault();const c=inp.value,er=$('#cErr'),b=f.querySelector('button');
+    if(!/^\d{4}$/.test(c)){er.textContent='O código tem 4 números.';er.hidden=false;return}
+    if(b.disabled)return;b.disabled=true;b.textContent='Entrando…';er.hidden=true;
+    const r=await fn({acao:'entrar',codigo:c,aparelho:aparelho()});
+    const volta=t=>{b.disabled=false;b.textContent='Entrar';er.textContent=t;er.hidden=false;inp.value='';inp.focus()};
+    if(r.erro||!r.access_token)return volta(r.erro||'Não consegui entrar agora. Tente de novo.');
+    const{error}=await S.sb.auth.setSession({access_token:r.access_token,refresh_token:r.refresh_token});
+    if(error)return volta('Não consegui entrar agora. Tente de novo.');
+    iniciar()};
+  if(codigoLink){inp.value=codigoLink;codigoLink=null;f.requestSubmit()}else inp.focus();
+}
+let fimT;
+function agendarFim(){clearTimeout(fimT);if(!S.sessao?.encerra_em)return;const ms=new Date(S.sessao.encerra_em)-Date.now();fimT=setTimeout(conferirSessao,Math.max(1000,Math.min(ms+2000,2147483000)))}
+async function conferirSessao(){
+  if(!porCodigo())return;
+  const{data:ss,error}=await S.sb.rpc('minha_sessao');if(error)return;
+  if(!ss||!ss.valido){sessionStorage.setItem('ebd_msg','Seu código não vale mais: o horário terminou ou o coordenador trocou o código. O que você lançou até aqui está salvo.');
+    await S.sb.auth.signOut({scope:'local'});location.hash='';location.reload();return}
+  S.sessao=ss;agendarFim();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.db)conferirSessao()});
 async function fn(body){
   try{const{data,error}=await S.sb.functions.invoke('usuarios',{body});
     if(error){let m='';try{m=(await error.context.json()).erro}catch{}return{erro:m||'Não consegui falar com o servidor. Tente de novo.'}}return data||{}}
@@ -365,15 +429,23 @@ async function fn(body){
 function telaInicio(){
   const p=papel();
   app.innerHTML=`
-  <div class="datebar"><label for="data">Data da aula</label><input type="date" id="data" value="${S.date}"></div>
+  ${p==='admin'?`<a class="faixa" href="#hoje" id="faixa"><b>EBD de hoje</b><span>Carregando…</span></a>
+  <div class="datebar"><label for="data">Data da aula</label><input type="date" id="data" value="${S.date}"></div>`:''}
   <h2 class="dia">${esc(dataLonga(S.date))}</h2>
-  ${(()=>{const[y,m,d]=S.date.split('-').map(Number);return new Date(y,m-1,d).getDay()?'<p class="mini" style="color:var(--warn);margin:0 0 8px">Atenção: esta data não é um domingo.</p>':''})()}
+  ${(()=>{const[y,m,d]=S.date.split('-').map(Number);return p==='admin'&&new Date(y,m-1,d).getDay()?'<p class="mini" style="color:var(--warn);margin:0 0 8px">Atenção: esta data não é um domingo.</p>':''})()}
   <p class="sub" id="st"></p>
   <div class="salas" id="salas"></div>
   ${p==='representante'?'':`<div class="dock"><div class="wrap"><button class="btn main big" id="fim">Relatório geral · Finalizar EBD</button></div></div>`}`;
-  $('#data').onchange=e=>trocarData(e.target.value);
+  if($('#data'))$('#data').onchange=e=>trocarData(e.target.value);
   if($('#fim'))$('#fim').onclick=finalizar;
+  if($('#faixa'))faixaHoje();
   refInicio();
+}
+async function faixaHoje(){
+  const{data,error}=await S.sb.from('ebd_dia').select('encerra_em,encerrada_em').eq('data',hojeSP()).maybeSingle();
+  const el=$('#faixa');if(!el||error)return;
+  const ativo=data&&!data.encerrada_em&&new Date(data.encerra_em)>new Date();
+  el.innerHTML=ativo?`<b>EBD de hoje em andamento</b><span>Os códigos valem até ${hora(data.encerra_em)} · ver códigos ›</span>`:`<b>Iniciar EBD de hoje</b><span>Marque quem veio e gere os códigos ›</span>`;
 }
 function estado(cid){const a=aulaDe(cid);return !a?['no','Não iniciada']:a.fechada?['','Sala finalizada']:['mid','Em andamento']}
 function refInicio(){
@@ -721,29 +793,31 @@ function textoOb(){
 /* ---------- pessoas e salas (coordenador) ---------- */
 function telaPessoas(){
   app.innerHTML=`<h2 class="dia">Pessoas e salas</h2>
-  <p class="sub">Crie aqui o usuário e a senha de cada pessoa. Depois é só passar para ela o link do site, o usuário e a senha.</p>
-  <div class="box"><h2>Criar acesso</h2>
+  <p class="sub">Cadastre uma vez a secretária e os representantes. Eles entram com o código do dia, que você gera em “Códigos”. Só a coordenação tem usuário e senha.</p>
+  <div class="box"><h2>Cadastrar pessoa</h2>
    <form id="fNovo" style="display:grid;gap:10px">
     <label>Nome<input type="text" id="nN" autocomplete="off" style="width:100%;margin-top:6px"></label>
-    <label>Usuário (sem espaços, ex.: joao.silva)<input type="text" id="nU" autocomplete="off" autocapitalize="none" spellcheck="false" style="width:100%;margin-top:6px"></label>
-    <label>Senha (mínimo 6 caracteres)<input type="password" id="nS" autocomplete="new-password" style="width:100%;margin-top:6px"></label>
-    <label>Função<select id="nP" style="width:100%;margin-top:6px">${Object.entries(PAPEIS).map(([k,v])=>`<option value="${k}"${k==='representante'?' selected':''}>${v}</option>`).join('')}</select></label>
+    <label>Função<select id="nP" style="width:100%;margin-top:6px"><option value="representante" selected>Representante de sala (entra por código)</option><option value="secretaria">Secretária (entra por código)</option><option value="admin">Coordenação (entra com usuário e senha)</option></select></label>
     <div class="chk" id="nC" style="display:flex;flex-wrap:wrap;gap:6px 14px"></div>
+    <div id="nSen" hidden><div style="display:grid;gap:10px">
+     <label>Usuário (sem espaços, ex.: joao.silva)<input type="text" id="nU" autocomplete="off" autocapitalize="none" spellcheck="false" style="width:100%;margin-top:6px"></label>
+     <label>Senha (mínimo 6 caracteres)<input type="password" id="nS" autocomplete="new-password" style="width:100%;margin-top:6px"></label></div></div>
     <p class="mini" id="nErr" style="color:var(--wtx);margin:0" hidden></p>
-    <button class="btn main" type="submit">Criar acesso</button></form></div>
-  <div class="box"><h2>Quem tem acesso</h2><div id="acs"><p class="mini">Carregando…</p></div></div>
+    <button class="btn main" type="submit">Cadastrar</button></form></div>
+  <div class="box"><h2>Pessoas cadastradas</h2><div id="acs"><p class="mini">Carregando…</p></div></div>
   <div class="box"><h2>Salas</h2><div id="sls"></div>
    <form class="row" id="fSala" style="margin-top:12px"><input type="text" id="novaSala" placeholder="Nome da nova classe" autocomplete="off"><button class="btn" type="submit">Adicionar sala</button></form></div>`;
   const chk=(sel)=>S.classes.map(c=>`<label style="display:flex;gap:6px;align-items:center;min-height:36px"><input type="checkbox" value="${esc(c.id)}"${sel.includes(c.id)?' checked':''}>${esc(c.nome)}</label>`).join('');
   $('#nC').innerHTML=chk([]);
-  $('#nP').onchange=e=>{$('#nC').hidden=e.target.value!=='representante'};
+  $('#nP').onchange=e=>{$('#nC').hidden=e.target.value!=='representante';$('#nSen').hidden=e.target.value!=='admin'};
   $('#fNovo').onsubmit=async e=>{e.preventDefault();const er=$('#nErr'),n=$('#nN').value.trim(),u=$('#nU').value.trim(),p=$('#nS').value,pp=$('#nP').value,cls=[...$('#nC').querySelectorAll(':checked')].map(i=>i.value);
-    const bad=!n?'Escreva o nome.':!/^[a-zA-Z0-9._-]{3,}$/.test(u)?'O usuário precisa ter 3 letras ou mais, sem espaços nem acentos.':p.length<6?'A senha precisa ter pelo menos 6 caracteres.':pp==='representante'&&!cls.length?'Escolha a sala do representante.':'';
+    const adm=pp==='admin';
+    const bad=!n?'Escreva o nome.':adm&&!/^[a-zA-Z0-9._-]{3,}$/.test(u)?'O usuário precisa ter 3 letras ou mais, sem espaços nem acentos.':adm&&p.length<6?'A senha precisa ter pelo menos 6 caracteres.':pp==='representante'&&!cls.length?'Escolha a sala do representante.':'';
     if(bad){er.textContent=bad;er.hidden=false;return}er.hidden=true;
     const b=e.target.querySelector('button[type=submit]');b.disabled=true;
-    const r=await fn({acao:'criar',nome:n,usuario:u,senha:p,papel:pp,classes:pp==='representante'?cls:[]});b.disabled=false;
+    const r=await fn(adm?{acao:'criar',nome:n,usuario:u,senha:p,papel:pp,classes:[]}:{acao:'criar',nome:n,papel:pp,classes:pp==='representante'?cls:[]});b.disabled=false;
     if(r.erro){er.textContent=r.erro;er.hidden=false;return}
-    e.target.reset();$('#nC').innerHTML=chk([]);$('#nC').hidden=false;toast(`Acesso de ${n} criado. Usuário: ${u.toLowerCase()}`);carregarPerfis()};
+    e.target.reset();$('#nC').innerHTML=chk([]);$('#nC').hidden=false;$('#nSen').hidden=true;toast(adm?`Acesso de ${n} criado. Usuário: ${u.toLowerCase()}`:`Cadastro de ${n} feito. No domingo, gere o código em “Códigos”.`);carregarPerfis()};
   $('#fSala').onsubmit=async e=>{e.preventDefault();const n=$('#novaSala').value.trim();if(!n)return;
     const id=slug(n)+'-'+Date.now().toString(36);const ord=S.classes.reduce((m,c)=>Math.max(m,c.ordem??0),0)+1;
     if(await escrever(()=>S.db.doc('classes/'+id).set({nome:n,ordem:ord})))$('#novaSala').value=''};
@@ -760,7 +834,7 @@ function telaPessoas(){
       m.querySelector('#fS').onsubmit=async ev=>{ev.preventDefault();const p=m.querySelector('#sNova').value;if(p.length<6){m.querySelector('#sE').textContent='A senha precisa ter pelo menos 6 caracteres.';m.querySelector('#sE').hidden=false;return}
         const r=await fn({acao:'senha',user_id:id,senha:p});if(r.erro){m.querySelector('#sE').textContent=r.erro;m.querySelector('#sE').hidden=false;return}fechar();toast('Senha de '+pf.nome+' trocada')};return}
     if(e.target.closest('[data-remover]')){if(id===S.perfil.user_id){aviso('Você não pode remover o seu próprio acesso.');return}
-      confirmar(`Remover o acesso de ${pf.nome}? A pessoa não vai mais conseguir entrar.`,'Remover acesso',async()=>{const r=await fn({acao:'remover',user_id:id});if(r.erro){aviso(r.erro);return}toast('Acesso removido');carregarPerfis()});return}
+      confirmar(`Remover ${pf.nome}? A pessoa não vai mais conseguir entrar. O que ela já lançou continua salvo.`,'Remover acesso',async()=>{const r=await fn({acao:'remover',user_id:id});if(r.erro){aviso(r.erro);return}toast('Acesso removido');carregarPerfis()});return}
     const rn=e.target.closest('[data-ren]');
     if(rn){const c=S.classes.find(x=>x.id===rn.dataset.ren);const m=modal(`<form id="fR" style="display:grid;gap:12px"><h3>Renomear sala</h3><input type="text" id="rN"><div class="row"><button class="btn main" type="submit">Salvar</button><button class="btn" type="button" id="mX">Cancelar</button></div></form>`);
       m.querySelector('#rN').value=c.nome;m.querySelector('#mX').onclick=fechar;
@@ -777,12 +851,16 @@ async function carregarPerfis(){
 function desenharPerfis(){
   const el=$('#acs');if(!el)return;
   if(app.contains(document.activeElement)&&document.activeElement.closest('.pess'))return;
-  el.innerHTML=S.perfis.map(p=>`<div class="pess" data-u="${esc(p.user_id)}">
-    <div><b>${esc(p.nome)}</b>${p.user_id===S.perfil.user_id?' <span class="mini">(você)</span>':''}<div class="mini">Usuário: ${esc(p.usuario)}</div></div>
-    <select aria-label="Função">${Object.entries(PAPEIS).map(([k,v])=>`<option value="${k}"${k===p.papel?' selected':''}>${v}</option>`).join('')}</select>
+  const ord=p=>p.papel==='admin'?0:p.papel==='secretaria'?1:2;
+  el.innerHTML=[...S.perfis].sort((a,b)=>ord(a)-ord(b)||a.nome.localeCompare(b.nome,'pt-BR')).map(p=>p.papel==='admin'?`<div class="pess" data-u="${esc(p.user_id)}">
+    <div><b>${esc(p.nome)}</b>${p.user_id===S.perfil.user_id?' <span class="mini">(você)</span>':''}<div class="mini">Coordenação · entra com o usuário ${esc(p.usuario)} e senha</div></div>
+    <div class="row"><button class="btn sm" data-senha>Trocar senha</button>${p.user_id===S.perfil.user_id?'':'<button class="btn sm" data-remover>Remover acesso</button>'}</div></div>`
+   :`<div class="pess" data-u="${esc(p.user_id)}">
+    <div><b>${esc(p.nome)}</b><div class="mini">Entra com o código do dia</div></div>
+    <select aria-label="Função"><option value="representante"${p.papel==='representante'?' selected':''}>Representante de sala</option><option value="secretaria"${p.papel==='secretaria'?' selected':''}>Secretária</option></select>
     <div class="chk"${p.papel==='representante'?'':' hidden'}>${S.classes.map(c=>`<label><input type="checkbox" value="${esc(c.id)}"${(p.classes||[]).includes(c.id)?' checked':''}>${esc(c.nome)}</label>`).join('')}</div>
     <p class="mini err" hidden style="color:var(--wtx);margin:0">Escolha pelo menos uma sala.</p>
-    <div class="row"><button class="btn main sm" data-salvar>Salvar</button><button class="btn sm" data-senha>Trocar senha</button>${p.user_id===S.perfil.user_id?'':'<button class="btn sm" data-remover>Remover acesso</button>'}</div></div>`).join('')||'<p class="mini">Ninguém ainda.</p>';
+    <div class="row"><button class="btn main sm" data-salvar>Salvar</button><button class="btn sm" data-remover>Remover</button></div></div>`).join('')||'<p class="mini">Ninguém ainda.</p>';
 }
 function refPessoas(){
   const sl=$('#sls');if(!sl)return;
@@ -795,10 +873,115 @@ function confirmar(texto,botao,acao){
   m.querySelector('#cT').textContent=texto;m.querySelector('#cOk').textContent=botao;m.querySelector('#mX').onclick=fechar;m.querySelector('#cOk').onclick=()=>{fechar();acao()};
 }
 
+/* ---------- EBD de hoje: códigos (coordenador) ---------- */
+const nomeSalas=ids=>(ids||[]).map(id=>S.classes.find(c=>c.id===id)?.nome||'Sala removida').join(', ');
+const funcao=p=>p.papel==='secretaria'?'Secretária':'Representante · '+nomeSalas(p.classes);
+const ordemP=p=>p.papel==='secretaria'?-1:Math.min(99,...(p.classes||[]).map(id=>S.classes.find(c=>c.id===id)?.ordem??99));
+const guardados=d=>{try{return JSON.parse(localStorage.getItem('ebd_cod_'+d)||'{}')}catch{return{}}};
+const guardar=(d,uid,c)=>{const g=guardados(d);if(c)g[uid]=c;else delete g[uid];localStorage.setItem('ebd_cod_'+d,JSON.stringify(g))};
+let H={dia:null,cods:[],pess:[]},pollH;
+function telaHoje(){
+  app.innerHTML=`<h2 class="dia" style="text-transform:none">EBD de hoje</h2><p class="sub">${esc(dataLonga(hojeSP()))}</p><div id="hj"><p class="mini">Carregando…</p></div>`;
+  app.onclick=cliqueHoje;
+  carregarHoje();clearInterval(pollH);
+  pollH=setInterval(()=>{if(rota!=='hoje'){clearInterval(pollH);return}if($('#modal').hidden&&!app.querySelector('.escolha'))carregarHoje()},15000);
+}
+async function carregarHoje(){
+  const d=hojeSP();
+  const[a,b,c]=await Promise.all([S.sb.from('ebd_dia').select('data,encerra_em,encerrada_em').eq('data',d).maybeSingle(),
+    S.sb.from('codigos').select('id,user_id,criado_em,cancelado_em,usado_em').eq('data',d).order('criado_em'),
+    S.sb.from('perfis').select('user_id,nome,papel,classes').neq('papel','admin')]);
+  const el=$('#hj');if(!el)return;
+  if(a.error||b.error||c.error){el.innerHTML='<p class="mini">Não consegui carregar agora. Confira a internet.</p>';return}
+  H={dia:a.data,cods:b.data||[],pess:c.data||[]};desenharHoje();
+}
+const linkZap=(p,k)=>{const url=location.origin+location.pathname+'#c-'+k;
+  return 'https://wa.me/?text='+encodeURIComponent(`Paz do Senhor, ${p.nome}! Seu código da EBD de hoje é *${k}*. Toque no link para entrar: ${url}\n(Vale só hoje, até ${hora(H.dia.encerra_em)}.)`)};
+function desenharHoje(){
+  const el=$('#hj');if(!el)return;const d=hojeSP(),g=guardados(d);
+  const pess=[...H.pess].sort((x,y)=>ordemP(x)-ordemP(y)||x.nome.localeCompare(y.nome,'pt-BR'));
+  if(!pess.length){el.innerHTML='<div class="vazio">Ninguém cadastrado para entrar por código. Cadastre a secretária e os representantes em <a href="#pessoas">Pessoas e salas</a>.</div>';return}
+  const ativo=H.dia&&!H.dia.encerrada_em&&new Date(H.dia.encerra_em)>new Date();
+  const atv=new Map(H.cods.filter(c=>!c.cancelado_em).map(c=>[c.user_id,c]));
+  if(!ativo){
+    el.innerHTML=`${H.dia?`<p class="mini">${H.dia.encerrada_em?'A EBD de hoje foi encerrada às '+hora(H.dia.encerrada_em):'Os códigos de hoje terminaram às '+hora(H.dia.encerra_em)}. Para reabrir, marque as pessoas e o horário de novo.</p>`:''}
+    <div class="box"><h2>Quem veio hoje?</h2><p class="mini" style="margin-top:0">Marque quem vai lançar hoje. Cada pessoa recebe um código de 4 números que vale só hoje.</p>
+     <div class="escolha">${pess.map(p=>`<label class="esc"><input type="checkbox" value="${esc(p.user_id)}"${atv.has(p.user_id)?' checked':''}><span><b>${esc(p.nome)}</b><small>${esc(funcao(p))}</small></span></label>`).join('')}</div>
+     <label class="ate">Os códigos valem até <input type="time" id="ate" value="12:30"></label>
+     <p class="mini" id="hErr" style="color:var(--wtx);margin:0 0 10px" hidden></p>
+     <button class="btn main big" id="gerar">Gerar códigos</button></div>`;
+    return;
+  }
+  const lista=pess.filter(p=>atv.has(p.user_id)),fora=pess.filter(p=>!atv.has(p.user_id));
+  el.innerHTML=`<div class="fechada" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)"><span>Os códigos valem até <b>${hora(H.dia.encerra_em)}</b></span><span class="row"><button class="btn sm" id="mudarH">Mudar horário</button><button class="btn sm" id="encerrar">Encerrar agora</button></span></div>
+   <div class="cods">${lista.map(p=>{const c=atv.get(p.user_id),k=g[p.user_id];return `<div class="codc" data-u="${esc(p.user_id)}">
+     <div class="ct"><b>${esc(p.nome)}</b><small>${esc(funcao(p))}</small></div>
+     <div class="num">${k?esc(k):'••••'}</div>
+     <p class="mini st">${c.usado_em?'<span class="tag">Entrou às '+hora(c.usado_em)+'</span>':'<span class="tag mid">Ainda não entrou</span>'}${k?'':'<br>Este código foi gerado em outro aparelho. Toque em “Novo código” para ver um aqui.'}</p>
+     <div class="row">${k?`<a class="btn ok sm" target="_blank" rel="noopener" href="${esc(linkZap(p,k))}">Enviar no WhatsApp</a>`:''}<button class="btn sm" data-novo>Novo código</button><button class="btn sm" data-cancelar>Desativar</button></div></div>`}).join('')||'<div class="vazio">Nenhum código ativo.</div>'}</div>
+   ${fora.length?`<div class="box"><h2>Chegou mais alguém?</h2>${fora.map(p=>`<div class="row" data-u="${esc(p.user_id)}" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span><b>${esc(p.nome)}</b> <span class="mini">· ${esc(funcao(p))}</span></span><button class="btn sm" data-novo>Gerar código</button></div>`).join('')}</div>`:''}
+   <p class="mini">Cada código funciona só no primeiro celular que entrar com ele. Se a pessoa trocar de celular, toque em “Novo código”.</p>`;
+}
+async function cliqueHoje(e){
+  const t=e.target;
+  const gb=t.closest('#gerar');
+  if(gb){const ids=[...app.querySelectorAll('.escolha input:checked')].map(i=>i.value),er=$('#hErr');
+    if(!ids.length){er.textContent='Marque pelo menos uma pessoa.';er.hidden=false;return}
+    gb.disabled=true;gb.textContent='Gerando…';const r=await fn({acao:'dia_iniciar',pessoas:ids,ate:$('#ate').value||'12:30'});gb.disabled=false;gb.textContent='Gerar códigos';
+    if(r.erro){er.textContent=r.erro;er.hidden=false;return}
+    (r.codigos||[]).forEach(c=>guardar(r.data,c.user_id,c.codigo));toast('Códigos gerados');return carregarHoje()}
+  const card=t.closest('[data-u]'),uid=card&&card.dataset.u,p=uid&&H.pess.find(x=>x.user_id===uid);
+  const nb=t.closest('[data-novo]');
+  if(nb&&p){nb.disabled=true;const r=await fn({acao:'codigo_novo',user_id:uid});nb.disabled=false;if(r.erro){aviso(r.erro);return}guardar(hojeSP(),uid,r.codigo);toast('Novo código de '+p.nome+': '+r.codigo);return carregarHoje()}
+  if(t.closest('[data-cancelar]')&&p)return confirmar(`Desativar o código de ${p.nome}? Ele para de funcionar na hora, inclusive no celular em que já entrou.`,'Desativar código',async()=>{const r=await fn({acao:'codigo_cancelar',user_id:uid});if(r.erro){aviso(r.erro);return}guardar(hojeSP(),uid,null);toast('Código desativado');carregarHoje()});
+  if(t.closest('#encerrar'))return confirmar('Encerrar a EBD de hoje agora? Todos os códigos param de funcionar na hora.','Encerrar agora',async()=>{const r=await fn({acao:'dia_encerrar'});if(r.erro){aviso(r.erro);return}toast('Códigos encerrados');carregarHoje()});
+  if(t.closest('#mudarH')){const m=modal(`<form id="fH" style="display:grid;gap:12px"><h3>Até que horas os códigos valem?</h3><input type="time" id="hN" value="${hora(H.dia.encerra_em)}"><p class="mini" id="hE" style="color:var(--wtx);margin:0" hidden></p><div class="row"><button class="btn main" type="submit">Salvar</button><button class="btn" type="button" id="mX">Voltar</button></div></form>`);
+    m.querySelector('#mX').onclick=fechar;
+    m.querySelector('#fH').onsubmit=async ev=>{ev.preventDefault();const r=await fn({acao:'dia_horario',ate:m.querySelector('#hN').value});if(r.erro){const x=m.querySelector('#hE');x.textContent=r.erro;x.hidden=false;return}fechar();toast('Horário atualizado');carregarHoje()}}
+}
+/* ---------- histórico (coordenador) ---------- */
+const ROT={presentes:'presentes',visitantes:'visitantes',biblias:'Bíblias',revistas:'revistas',ofertas:'oferta'};
+function descrever(g,dia){
+  const A=g.antes||{},D=g.depois||{},del=g.acaoF==='delete',novo=g.acao==='insert';
+  if(g.coll==='aulas'){const sala=D.classeNome||A.classeNome||'Sala';if(del)return sala+': apagou o lançamento';
+    const v=(k,x)=>k==='ofertas'?brl(x):String(x),ps=[];
+    for(const k in ROT){const a=+A[k]||0,b=+D[k]||0;if(a!==b)ps.push(ROT[k]+' '+v(k,b)+(novo?'':' (antes '+v(k,a)+')'))}
+    if(!A.fechada&&D.fechada)ps.push('finalizou a sala');if(A.fechada&&!D.fechada)ps.push('reabriu para corrigir');
+    if(JSON.stringify(A.faltas||{})!==JSON.stringify(D.faltas||{}))ps.push('marcou os motivos das faltas');
+    return sala+(D.data&&D.data!==dia?' (aula de '+curta(D.data)+')':'')+': '+(ps.join(', ')||'mexeu na chamada sem mudar os totais')}
+  if(g.coll==='alunos'){const n=D.nome||A.nome||'Aluno';if(novo)return 'Matriculou '+n;if(del)return 'Apagou o aluno '+n;
+    const ps=[];if(A.nome&&A.nome!==D.nome)ps.push('nome trocado de '+A.nome);if(A.ativo!==false&&D.ativo===false)ps.push('tirado da lista');if(A.ativo===false&&D.ativo!==false)ps.push('voltou para a lista');
+    if((A.cargo||'')!==(D.cargo||''))ps.push(D.cargo?'cargo: '+D.cargo:'cargo retirado');if(A.classeId!==D.classeId)ps.push('mudou de sala');
+    return 'Aluno '+n+': '+(ps.join(', ')||'editado')}
+  if(g.coll==='ebd')return del?'Desfez o fechamento da EBD':D.finalizada&&!A.finalizada?'Finalizou a EBD do dia':'Atualizou o fechamento da EBD';
+  if(g.coll==='classes')return novo?'Criou a sala '+(D.nome||''):del?'Apagou a sala '+(A.nome||''):'Renomeou a sala '+(A.nome||'')+' para '+(D.nome||'');
+  return 'Alterou '+g.coll;
+}
+function telaHist(){
+  app.innerHTML=`<h2 class="dia">Histórico</h2><p class="sub">Quem entrou com código e o que cada pessoa lançou ou alterou.</p>
+   <div class="datebar"><label for="hD">Dia</label><input type="date" id="hD" value="${S.hDia||hojeSP()}"></div><div id="hsx"><p class="mini">Carregando…</p></div>`;
+  $('#hD').onchange=e=>{S.hDia=e.target.value;carregarHist()};carregarHist();
+}
+async function carregarHist(){
+  const d=S.hDia||hojeSP();
+  const[a,b,c]=await Promise.all([S.sb.from('historico').select('em,user_id,nome,papel,coll,doc_id,acao,antes,depois').eq('dia',d).order('em').limit(5000),
+    S.sb.from('codigos').select('user_id,criado_em,cancelado_em,usado_em').eq('data',d).order('criado_em'),
+    S.sb.from('perfis').select('user_id,nome')]);
+  const el=$('#hsx');if(!el||d!==(S.hDia||hojeSP()))return;
+  if(a.error||b.error){el.innerHTML='<p class="mini">Não consegui carregar agora.</p>';return}
+  const nm=Object.fromEntries((c.data||[]).map(p=>[p.user_id,p.nome]));
+  const gr=[];for(const r of a.data||[]){const u=gr[gr.length-1],doc=r.coll+'/'+r.doc_id;
+    if(u&&u.user_id===r.user_id&&u.doc===doc&&new Date(r.em)-new Date(u.fim)<15*60000){u.fim=r.em;u.depois=r.depois;u.acaoF=r.acao}
+    else gr.push({user_id:r.user_id,nome:r.nome,papel:r.papel,doc,coll:r.coll,ini:r.em,fim:r.em,antes:r.antes,depois:r.depois,acao:r.acao,acaoF:r.acao})}
+  const ent=b.data||[];
+  el.innerHTML=`<div class="box"><h2>Códigos do dia</h2>${ent.length?ent.map(x=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>${esc(nm[x.user_id]||'Pessoa removida')}</span><span class="mini">${x.usado_em?'entrou às '+hora(x.usado_em):'não entrou'}${x.cancelado_em?' · desativado às '+hora(x.cancelado_em):''}</span></div>`).join(''):'<p class="mini">Nenhum código foi gerado neste dia.</p>'}</div>
+   <div class="box"><h2>O que foi lançado</h2>${gr.length?`<ul class="hist">${gr.map(g=>{const i=hora(g.ini),f=hora(g.fim);return `<li><time>${i}${f!==i?'–'+f:''}</time><div><b>${esc(g.nome||'Sistema')}</b> <span class="mini">${esc(PAPEIS[g.papel]||'')}</span><div>${esc(descrever(g,d))}</div></div></li>`}).join('')}</ul>`:'<p class="mini">Nada foi lançado neste dia.</p>'}</div>`;
+}
+
 /* ---------- rotas e início ---------- */
 function rotear(){
   const h=location.hash.slice(1);
-  if(h.startsWith('sala-')){rota='sala';salaId=h.slice(5)}else if(['resumo','relatorios','pessoas','obreiros'].includes(h))rota=h;else rota='inicio';
+  if(h.startsWith('sala-')){rota='sala';salaId=h.slice(5)}else if(['resumo','relatorios','pessoas','obreiros','hoje','historico'].includes(h))rota=h;else rota='inicio';
   app.onclick=null;app.onchange=null;fechar();
   if(rota==='inicio'&&papel()==='representante'&&minhas().length===1&&!h){location.hash='sala-'+minhas()[0].id;return}
   if(!S.db)return;
@@ -834,17 +1017,25 @@ function mkDB(sb){
 }
 async function iniciar(){
   const{data:{session}}=await S.sb.auth.getSession();
-  if(!session){const{data:prec}=await S.sb.rpc('precisa_setup');if(prec===true)return telaSetup();return telaLogin()}
+  if(!session){const{data:prec}=await S.sb.rpc('precisa_setup');if(prec===true)return telaSetup();return telaCodigo()}
   const{data:pf,error}=await S.sb.from('perfis').select('user_id,nome,usuario,papel,classes').eq('user_id',session.user.id).maybeSingle();
   if(error){aviso('Não consegui carregar seu acesso. Confira a internet e abra de novo.');return}
+  if(pf&&pf.papel!=='admin'){
+    if(codigoLink){await S.sb.auth.signOut({scope:'local'});return telaCodigo()}
+    const{data:ss,error:e2}=await S.sb.rpc('minha_sessao');
+    if(e2){aviso('Não consegui conferir seu acesso. Confira a internet e abra de novo.');return}
+    if(!ss||!ss.valido){await S.sb.auth.signOut({scope:'local'});return telaCodigo(ss&&ss.data?'Seu código não vale mais: o horário terminou ou o coordenador trocou o código. O que você lançou está salvo.':'')}
+    S.sessao=ss;S.date=ss.data;agendarFim();
+  }else if(codigoLink){codigoLink=null;setTimeout(()=>toast('Você já está como coordenador. Para testar um código, use outro celular ou uma janela anônima.'),800)}
   S.perfil=pf||{user_id:session.user.id,nome:'',papel:null,classes:[]};S.uid=session.user.id;S.ok.p=1;
-  $('#quem').textContent=(pf?pf.nome+' · ':'')+(PAPEIS[papel()]||'');$('#sair').hidden=false;
+  $('#quem').textContent=(pf?pf.nome+' · ':'')+(PAPEIS[papel()]||'')+(S.sessao?' · até '+hora(S.sessao.encerra_em):'');$('#sair').hidden=false;
   if(!pf){S.db=null;return telaSem()}
   S.db=mkDB(S.sb);sync();assinar();
   const espera=setInterval(()=>{if(pronto()){clearInterval(espera);rotear()}},200);
 }
 $('#sair').onclick=async()=>{await S.sb.auth.signOut();location.hash='';location.reload()};
 (async()=>{
+  const mc=location.hash.match(/^#c-(\d{4})$/);if(mc){codigoLink=mc[1];history.replaceState(null,'',location.pathname+location.search)}
   const cfg=window.EBD_CONFIG;
   if(!window.supabase||!cfg||!cfg.url){app.innerHTML='<div class="vazio">Não consegui carregar o sistema. Confira a internet e abra de novo.</div>';return}
   S.sb=window.supabase.createClient(cfg.url,cfg.key);
