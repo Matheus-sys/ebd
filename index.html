@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EBD Secretaria</title>
 <meta name="claude:search" content="Sistema da Escola Bíblica Dominical com três acessos: representante de sala, secretária e coordenador. O representante marca a presença de cada aluno, registra visitantes, Bíblias, revistas e oferta e finaliza o relatório da sala justificando as faltas. A secretária vê o relatório geral do domingo para ler no fechamento. Uma aba mostra a frequência dos obreiros. O coordenador tem relatórios mensais, anuais e de presenças e faltas por aluno, e libera os acessos.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/open-props@1.7.23/shadows.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/open-props@1.7.23/easings.min.css">
+<meta name="theme-color" content="#4A7DB8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1517" media="(prefers-color-scheme: dark)">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#faf6f1,#151113);--card:light-dark(#fff,#211b1e);--ink:light-dark(#1e171a,#f4edef);--mute:light-dark(#6f6267,#b6a9ae);--line:light-dark(#e9e0e3,#3a3034);--wine:light-dark(#8a1c2b,#9e2a3a);--wtx:light-dark(#8a1c2b,#e47a89);--ok:light-dark(#0d7a6d,#3fc7b4);--okbg:light-dark(#e2f3ef,#123430);--warn:light-dark(#9a5a00,#f2b45c);--warnbg:light-dark(#fdf1dc,#3a2b12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -68,7 +70,7 @@ input[type=date],input[type=text],input[type=number],input[type=password],select
 .vazio{padding:20px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:14px}
 </style>
 <header><div class="wrap">
- <div class="top"><h1>EBD · Secretaria</h1><span id="quem"></span><span id="sync">Conectando…</span><button id="sair" hidden>Sair</button></div>
+ <div class="top"><h1><span class="marca">EBD</span><span class="igreja">EBD Capela Velha<small>Escola Bíblica Dominical</small></span></h1><span id="sync">Conectando…</span><button id="sair" hidden>Sair</button><span id="quem"></span></div>
  <nav id="nav"></nav>
 </div></header>
 <div class="wrap"><div id="aviso" hidden></div></div>
@@ -99,6 +101,213 @@ input[type=date],input[type=text],input[type=number],input[type=password],select
 .step input{width:100%;text-align:center;border-radius:0;border-left:0;border-right:0;font-weight:700;font-size:18px}
 .money{display:flex;align-items:center;gap:8px}.money input{width:100%;font-weight:700;font-size:18px}
 .fechada{background:var(--okbg);color:var(--ok);border-radius:14px;padding:12px 14px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+</style>
+
+<style>
+/* ===== Visual claro com topo em degradê ===== */
+:root{
+ --bg:light-dark(#F1F4F4,#0F1517);--card:light-dark(#FFFFFF,#182124);--ink:light-dark(#1E2A2F,#EAF1F2);--mute:light-dark(#6A7A80,#98A8AD);
+ --line:light-dark(#E2E8E9,#26343A);--pri:light-dark(#2E9C7E,#45B894);--pri2:light-dark(#4A7DB8,#5A8FCB);--wine:var(--pri);--wtx:light-dark(#23866B,#6FD0AE);
+ --ok:light-dark(#2E9C7E,#45B894);--okbg:light-dark(#E4F4EE,#16302A);--warn:light-dark(#A86A12,#EDB467);--warnbg:light-dark(#FBF0DC,#33281A);
+ --grad:linear-gradient(115deg,var(--pri2) 0%,#3F92A6 45%,var(--pri) 100%);
+ --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+ --sh:0 1px 2px light-dark(rgba(20,40,50,.06),rgba(0,0,0,.4)),0 4px 14px light-dark(rgba(20,40,50,.07),rgba(0,0,0,.35));
+ --navh:0px;
+}
+body{font:16px/1.45 var(--sans);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.dia,.cab h2,.sala h3,.sala .n,.cnt b,.nums div b,.stats b,.codc .num,.geral h3,#modal h3,.faixa b,.step input,.money input,.codigo{font-family:var(--sans)!important;letter-spacing:-.01em}
+h1,h2,h3{font-weight:800}
+:focus-visible{outline:2px solid var(--pri2);outline-offset:3px}
+
+/* topo em degradê */
+header{background:var(--grad);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 0 18px;position:static;border:0;border-radius:0 0 24px 24px}
+header .top{gap:8px 12px}
+header h1{display:flex;align-items:center;gap:10px;font-size:inherit;flex:1;min-width:0}
+.marca{font:900 15px/1 var(--sans);color:var(--pri);background:#fff;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;flex:none;letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.igreja{display:grid;font:800 17px/1.15 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.igreja small{font-weight:600;font-size:12.5px;opacity:.85}
+#quem{order:3;flex:1 1 auto;font-size:13px;color:#fff;opacity:.88;min-width:0}
+#quem:empty{display:none}
+#sync{order:4;margin-left:auto;font-size:12px;font-weight:700;background:rgba(255,255,255,.18);color:#fff;padding:3px 10px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#sync::before{content:"";width:7px;height:7px;border-radius:50%;background:#B8F5DC}
+header .top::after{content:'';order:2;flex-basis:100%;height:0}
+#sair{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:700;min-height:34px}
+#aviso{border-radius:12px;border:0;box-shadow:var(--sh)}
+/* o conteúdo sobe um pouco sobre o degradê, como na referência */
+main{padding:18px 0 calc(150px + var(--navh))}
+#app>.dia:first-child{margin-top:2px}
+.dia{font-size:24px;font-weight:800;text-transform:none;margin:14px 0 4px}
+.dia::first-letter{text-transform:uppercase}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+
+/* navegação de baixo: branca, ativo em verde */
+nav{margin:0;gap:0}
+nav:empty{display:none}
+nav a{color:var(--mute);opacity:1;border-radius:0;font-weight:700}
+nav a.on{background:none;color:var(--pri)}
+nav svg{width:24px;height:24px;flex:none}
+@media (max-width:759px){
+ body.comnav{--navh:66px}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:4px 2px env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(20,40,50,.06)}
+ nav a{flex:1 1 0;flex-direction:column;gap:2px;justify-content:center;min-height:58px;padding:6px 0;font-size:11px}
+}
+@media (min-width:760px){
+ nav{display:flex;gap:6px;margin:12px 0 0;overflow-x:auto}
+ nav a{flex:none;gap:8px;padding:8px 14px;font-size:14px;min-height:40px;border-radius:99px;color:rgba(255,255,255,.85)}
+ nav a.on{background:#fff;color:var(--pri)}
+ nav svg{width:18px;height:18px}
+}
+.dock{bottom:var(--navh);background:linear-gradient(transparent,var(--bg) 40%)}
+#toast{bottom:calc(var(--navh) + 92px);border-radius:12px;font-weight:700;box-shadow:var(--sh)}
+
+/* cartões brancos */
+.box,.sala,.cls,.codc,.pess,.stats div,.cnt div,.datebar,.faixa,.esc,.al,.ed{background:var(--card);border:0!important;box-shadow:var(--sh)}
+.box{border-radius:14px;padding:16px}
+.box h2{font-size:18px}
+.vazio{border:1.5px dashed var(--line);border-radius:14px;background:transparent}
+.mini{font-size:13.5px}
+.tag{font-size:12px;font-weight:800;padding:3px 10px;background:var(--okbg);color:var(--wtx)}
+.tag.mid{background:light-dark(#EEF2F3,#223035);color:var(--mute)}
+.tag.no{background:var(--warnbg);color:var(--warn)}
+
+/* campos e botões */
+input[type=date],input[type=text],input[type=number],input[type=password],input[type=time],select,.outro textarea{background:var(--card);border:1.5px solid var(--line);border-radius:10px}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 18%,transparent)}
+.datebar{border-radius:14px;padding:8px 8px 8px 14px;justify-content:space-between;margin:0 0 6px}
+.datebar input,.datebar select{border:0;box-shadow:none;background:transparent;min-height:40px;font-weight:700}
+.btn{border-radius:10px;font-weight:800;background:light-dark(#EEF2F3,#223035);border:0;color:var(--ink)}
+.btn.main,.btn.ok{background:var(--pri);color:#fff}
+.btn.big{min-height:56px;font-size:17px;border-radius:14px;box-shadow:0 6px 16px color-mix(in srgb,var(--pri) 35%,transparent)}
+.btn:disabled{opacity:.6}
+.back{color:var(--wtx);font-weight:800}
+.link{color:var(--wtx);font-weight:700}
+
+/* ícone redondo dos cartões */
+.ic{width:52px;height:52px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
+.ic svg{width:26px;height:26px}
+.faixa{display:flex!important;align-items:center;gap:14px;border-radius:16px;padding:16px;background:var(--card)!important;color:var(--ink)!important;margin:0 0 12px;text-decoration:none}
+.faixa .ic,.faixa .tx span{opacity:1!important;padding:0}.faixa .ic{color:#fff}
+.faixa .tx{display:grid;gap:2px;min-width:0}
+.faixa b{font-size:18px;font-weight:800}
+.faixa span.d{font-size:14px;color:var(--mute);opacity:1}
+.faixa::after{content:"›";margin-left:auto;font-size:28px;color:var(--mute);line-height:1}
+
+/* salas no início */
+.salas{grid-template-columns:1fr;gap:10px}
+.sala{display:flex!important;gap:14px;align-items:flex-start;border-radius:14px;padding:16px;min-height:0}
+.sala .cx{flex:1;min-width:0}
+.sala h3{font-size:18px;font-weight:800;margin:2px 0 2px}
+.sala .n{font-size:15px;font-weight:700;color:var(--mute)}
+.sala .n b{font-size:22px;color:var(--ink);font-weight:800;margin-right:2px}
+.sala .n small{font-size:15px;color:var(--mute);font-weight:600}
+.bar{height:6px;background:light-dark(#E8EEEF,#223035);margin:10px 0 10px;border-radius:9px}
+.bar i{background:var(--grad)}
+
+/* sala: contadores e chamada */
+.cab h2{font-size:26px;font-weight:800}
+.cnt{gap:8px;margin:14px 0}
+.cnt div{border-radius:12px;padding:10px 4px}
+.cnt b{font-size:26px;font-weight:800;color:var(--ink)}
+.cnt span{font-size:12.5px;font-weight:700}
+.cnt .p b{color:var(--pri)}
+.lista{gap:8px}
+.al{border-radius:12px;min-height:58px;font-size:17px;font-weight:700}
+.ck{width:28px;height:28px;border-radius:50%;border:2px solid light-dark(#C7D2D5,#3A4A50)}
+.al.on{background:var(--okbg);box-shadow:inset 0 0 0 2px var(--pri),var(--sh)}
+.al.on .ck{background:var(--pri);border-color:var(--pri)}
+.ed{border-radius:12px;font-weight:700}
+.step button{border:1.5px solid var(--line);background:var(--card);color:var(--pri)}
+.step input,.money input{font-weight:800}
+.fechada{border-radius:12px;font-weight:700}
+
+/* resumo, relatórios, modais */
+.geral{background:var(--grad);border-radius:16px;padding:20px;box-shadow:var(--sh)}
+.geral h3{font-size:22px}
+.nums div b{font-size:28px;font-weight:800}
+.cls{border-radius:14px}
+.cls h3{color:var(--wtx);font-size:19px}
+.stats div{border-radius:14px}
+.stats b{font-size:28px;font-weight:800;color:var(--pri)}
+.dom .b i{background:var(--pri2)}
+.dom .b em{background:var(--pri)}
+#modal{background:rgba(15,25,30,.45)}
+#modal .mb{border-radius:18px}
+#modal h3{font-size:20px;font-weight:800}
+@media (max-width:600px){#modal{place-items:end center;padding:0}#modal .mb{border-radius:18px 18px 0 0;width:100%;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
+.seg button.on,.chips input:checked+span{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn-final{background:var(--pri);border-radius:12px;font:800 17px var(--sans)}
+
+/* código do dia */
+.codigo{font-size:42px!important;font-weight:800!important;letter-spacing:.45em;text-indent:.45em;padding:16px 8px!important;border-radius:14px!important;color:var(--ink)}
+.codc{border-radius:14px}
+.codc .num{font-size:40px;font-weight:900;letter-spacing:.16em;color:var(--pri)}
+.esc{border-radius:12px}
+.esc:has(input:checked){box-shadow:inset 0 0 0 2px var(--pri),var(--sh)}
+.esc input{accent-color:var(--pri)}
+.pess{border-radius:12px}
+</style>
+
+<style>
+/* ===== Camada final: tipografia do sistema e botões no padrão Apple/Material ===== */
+:root{--r:12px;--sh:var(--shadow-2);--press:var(--ease-3)}
+@media (prefers-color-scheme:dark){:root{--shadow-color:220 40% 2%;--shadow-strength:25%}}
+body{font-size:17px;line-height:1.4;letter-spacing:-.005em;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.02em;font-weight:700}
+.dia{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.025em}
+.cab h2{font-size:30px;font-weight:700;letter-spacing:-.025em}
+.box h2,.sala h3,.faixa b,.codc .ct b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.sub,.faixa span.d,.mini{font-size:15px;color:var(--mute)}
+.mini{font-size:13px}
+.igreja{font-weight:700;font-size:17px}.igreja small{font-weight:500;font-size:13px}
+input,select,textarea,button{font-family:inherit}
+input[type=date],input[type=text],input[type=number],input[type=password],input[type=time],select{min-height:48px;font-size:17px;border-radius:var(--r)}
+
+/* botões: altura fixa, mesmo raio, estado de toque visível, 1 destaque por tela */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:var(--r);border:0;
+ font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1;text-decoration:none;white-space:nowrap;
+ background:color-mix(in srgb,var(--pri) 12%,var(--card));color:var(--wtx);box-shadow:none;
+ transition:transform .12s var(--press),filter .12s var(--press),background .2s var(--press);-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97);filter:brightness(.94)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.main,.btn.ok{background:var(--pri);color:#fff}
+.btn.perigo{background:light-dark(#FDECEC,#3A1F22);color:light-dark(#C62828,#FF8A80)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:15px;border-radius:11px}
+.btn.big{width:100%;min-height:54px;font-size:17px;border-radius:14px;box-shadow:var(--shadow-3)}
+.btn:disabled{opacity:.5;transform:none}
+.row .btn{flex:1 1 auto}
+.back{min-height:44px;font-size:16px;font-weight:600}
+.link{font-size:15px;font-weight:600}
+#sair{min-height:36px;font-size:14px;font-weight:600}
+
+/* cartões de código: ações em grade, sem quebrar linha torta */
+.codc .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.codc .row .zap{grid-column:1/-1}
+.codc .num{font-size:42px;font-weight:700;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.fechada .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.fechada{flex-direction:column;align-items:stretch}
+.pess .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* chamada */
+.al{min-height:56px;font-size:17px;font-weight:500;border-radius:var(--r)}
+.ed{width:56px;min-width:56px;padding:0;display:grid;place-items:center;color:var(--mute);border-radius:var(--r)}
+.ed svg{width:20px;height:20px}
+.cnt b{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.cnt span{font-size:13px;font-weight:500}
+.step button{width:52px;font-size:22px;font-weight:600}
+.step button:active{background:color-mix(in srgb,var(--pri) 12%,var(--card))}
+
+/* cartões */
+.box,.sala,.cls,.codc,.pess,.stats div,.cnt div,.datebar,.faixa,.esc,.al,.ed{box-shadow:var(--shadow-2)}
+.sala,.faixa{transition:transform .15s var(--press)}
+.sala:active,.faixa:active{transform:scale(.985)}
+.sala .n b{font-size:22px;font-weight:700}
+.ic{width:48px;height:48px}.ic svg{width:24px;height:24px}
+.tag{font-weight:600}
+nav a{font-weight:600}
+nav a.on{font-weight:700}
+#modal .mb{animation:sobe .28s var(--ease-out-3,ease-out)}
+@keyframes sobe{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#modal .mb{animation:none}}
 </style>
 <main><div class="wrap" id="app"><p class="sub">Carregando…</p></div></main>
 
@@ -313,11 +522,14 @@ function tudo(){navegar();refresh()}
 /* ---------- navegação ---------- */
 const app=$('#app');
 const pronto=()=>S.ok.c&&S.ok.a&&S.ok.d&&S.ok.p;
+const ICON={"inicio":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>","hoje":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","obreiros":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","relatorios":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","historico":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","pessoas":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\"/><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\"/>","sala":"<path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M18 4.933V21\"/><path d=\"m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6\"/><path d=\"m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11\"/><path d=\"M6 4.933V21\"/><circle cx=\"12\" cy=\"9\" r=\"2\"/>","zap":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>","novo":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/>","lapis":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","chev":"<path d=\"m9 18 6-6-6-6\"/>","sair":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>"};
+const ico=h=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[h]||ICON.inicio}</svg>`;
 function navegar(){
   const p=papel(),n=$('#nav');
-  const tabs=p==='admin'?[['inicio','Domingo'],['hoje','Códigos'],['obreiros','Obreiros'],['relatorios','Relatórios'],['historico','Histórico'],['pessoas','Pessoas e salas']]:p==='secretaria'?[['inicio','Domingo']]:p==='representante'?[['inicio',minhas().length===1?'Minha sala':'Minhas salas']]:[];
+  const tabs=p==='admin'?[['inicio','Domingo'],['hoje','Códigos'],['obreiros','Obreiros'],['relatorios','Relatórios'],['historico','Histórico'],['pessoas','Pessoas']]:p==='secretaria'?[['inicio','Domingo']]:p==='representante'?[['inicio',minhas().length===1?'Minha sala':'Minhas salas']]:[];
   const at=rota==='sala'||rota==='resumo'?'inicio':rota;
-  n.innerHTML=tabs.map(([h,t])=>`<a href="#${h}" class="${at===h?'on':''}">${esc(t)}</a>`).join('');
+  n.innerHTML=tabs.length>1?tabs.map(([h,t])=>`<a href="#${h}" class="${at===h?'on':''}"${at===h?' aria-current="page"':''}>${ico(h)}<span>${esc(t)}</span></a>`).join(''):'';
+  document.body.classList.toggle('comnav',tabs.length>1);
   $('#quem').textContent=p?(S.perfil?.nome?S.perfil.nome+' · ':'')+PAPEIS[p]+(S.sessao?' · até '+hora(S.sessao.encerra_em):''):'';
 }
 function render(){
@@ -429,7 +641,7 @@ async function fn(body){
 function telaInicio(){
   const p=papel();
   app.innerHTML=`
-  ${p==='admin'?`<a class="faixa" href="#hoje" id="faixa"><b>EBD de hoje</b><span>Carregando…</span></a>
+  ${p==='admin'?`<a class="faixa" href="#hoje" id="faixa"><span class="ic">${ico('hoje')}</span><span class="tx"><b>EBD de hoje</b><span class="d">Carregando…</span></span></a>
   <div class="datebar"><label for="data">Data da aula</label><input type="date" id="data" value="${S.date}"></div>`:''}
   <h2 class="dia">${esc(dataLonga(S.date))}</h2>
   ${(()=>{const[y,m,d]=S.date.split('-').map(Number);return p==='admin'&&new Date(y,m-1,d).getDay()?'<p class="mini" style="color:var(--warn);margin:0 0 8px">Atenção: esta data não é um domingo.</p>':''})()}
@@ -445,7 +657,7 @@ async function faixaHoje(){
   const{data,error}=await S.sb.from('ebd_dia').select('encerra_em,encerrada_em').eq('data',hojeSP()).maybeSingle();
   const el=$('#faixa');if(!el||error)return;
   const ativo=data&&!data.encerrada_em&&new Date(data.encerra_em)>new Date();
-  el.innerHTML=ativo?`<b>EBD de hoje em andamento</b><span>Os códigos valem até ${hora(data.encerra_em)} · ver códigos ›</span>`:`<b>Iniciar EBD de hoje</b><span>Marque quem veio e gere os códigos ›</span>`;
+  el.querySelector('.tx').innerHTML=ativo?`<b>EBD de hoje em andamento</b><span class="d">Os códigos valem até ${hora(data.encerra_em)}. Toque para ver.</span>`:`<b>Iniciar EBD de hoje</b><span class="d">Marque quem veio e gere os códigos.</span>`;
 }
 function estado(cid){const a=aulaDe(cid);return !a?['no','Não iniciada']:a.fechada?['','Sala finalizada']:['mid','Em andamento']}
 function refInicio(){
@@ -455,10 +667,10 @@ function refInicio(){
   const cs=minhas();
   if(!cs.length){g.innerHTML=`<div class="vazio">${papel()==='admin'?'Nenhuma sala cadastrada. Cadastre em “Pessoas e salas”.':'Nenhuma sala ligada ao seu acesso. Fale com o coordenador.'}</div>`}
   else g.innerHTML=cs.map(c=>{const l=linhaHoje(c.id),[cl,tx]=estado(c.id),pc=l.m?Math.round(l.p/l.m*100):0;
-    return `<a class="sala" href="#sala-${esc(c.id)}"><h3>${esc(c.nome)}</h3>
-    <div class="n">${l.p}<small> de ${l.m} presentes</small></div>
+    return `<a class="sala" href="#sala-${esc(c.id)}"><span class="ic">${ico('sala')}</span><div class="cx"><h3>${esc(c.nome)}</h3>
+    <div class="n"><b>${l.p}</b><small> de ${l.m} presentes</small></div>
     <div class="bar"><i style="width:${Math.min(100,pc)}%"></i></div>
-    <span class="tag ${cl}">${tx}${aulaDe(c.id)?' · '+brl(l.o):''}</span></a>`}).join('');
+    <span class="tag ${cl}">${tx}${aulaDe(c.id)?' · '+brl(l.o):''}</span></div></a>`}).join('');
   const fe=cs.filter(c=>aulaDe(c.id)?.fechada).length,t=soma(cs.filter(c=>aulaDe(c.id)).map(c=>linhaHoje(c.id)));
   $('#st').textContent=S.ebd?`EBD finalizada às ${new Date(S.ebd.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}. ${t.p} presentes e ${brl(t.o)} em ofertas.`
     :`${fe} de ${cs.length} sala${cs.length===1?'':'s'} finalizada${cs.length===1?'':'s'} · ${t.p} presentes · ${t.v} visitantes · ${brl(t.o)}`;
@@ -520,7 +732,7 @@ function refSala(){
   if(fe)vis=[...vis.filter(x=>ids.has(x.id)),...vis.filter(x=>!ids.has(x.id))];
   L.innerHTML=!lst.length?'<li class="vazio">Nenhum aluno matriculado ainda. Use “Matricular aluno” abaixo.</li>':
     vis.map(x=>{const on=ids.has(x.id),fx=normF(fa[x.id]),j=!on&&fe?(fx&&fx.motivo?txtF(fx):'Faltou sem justificativa'):'';
-      return `<li><button class="al${on?' on':''}" data-al="${esc(x.id)}" aria-pressed="${on}"${fe||imp||S.ro?' disabled':''}><span class="ck"></span><span>${esc(x.nome)}</span>${j?`<span class="js">${esc(j)}</span>`:''}</button>${fe?'':`<button class="ed" data-ed="${esc(x.id)}">Editar</button>`}</li>`}).join('')||'<li class="vazio">Nenhum nome encontrado.</li>';
+      return `<li><button class="al${on?' on':''}" data-al="${esc(x.id)}" aria-pressed="${on}"${fe||imp||S.ro?' disabled':''}><span class="ck"></span><span>${esc(x.nome)}</span>${j?`<span class="js">${esc(j)}</span>`:''}</button>${fe?'':`<button class="ed" data-ed="${esc(x.id)}" aria-label="Editar ${esc(x.nome)}">${ico('lapis')}</button>`}</li>`}).join('')||'<li class="vazio">Nenhum nome encontrado.</li>';
   if(fe)return;
   for(const f of['presentes','visitantes','biblias','revistas']){const el=$('#f-'+f);if(document.activeElement!==el)el.value=a?(+a[f]||0):0}
   const of=$('#f-ofertas');if(document.activeElement!==of)of.value=a&&a.ofertas?Number(a.ofertas).toFixed(2).replace('.',','):'';
@@ -854,13 +1066,13 @@ function desenharPerfis(){
   const ord=p=>p.papel==='admin'?0:p.papel==='secretaria'?1:2;
   el.innerHTML=[...S.perfis].sort((a,b)=>ord(a)-ord(b)||a.nome.localeCompare(b.nome,'pt-BR')).map(p=>p.papel==='admin'?`<div class="pess" data-u="${esc(p.user_id)}">
     <div><b>${esc(p.nome)}</b>${p.user_id===S.perfil.user_id?' <span class="mini">(você)</span>':''}<div class="mini">Coordenação · entra com o usuário ${esc(p.usuario)} e senha</div></div>
-    <div class="row"><button class="btn sm" data-senha>Trocar senha</button>${p.user_id===S.perfil.user_id?'':'<button class="btn sm" data-remover>Remover acesso</button>'}</div></div>`
+    <div class="row"><button class="btn sm" data-senha>Trocar senha</button>${p.user_id===S.perfil.user_id?'':'<button class="btn sm perigo" data-remover>Remover acesso</button>'}</div></div>`
    :`<div class="pess" data-u="${esc(p.user_id)}">
     <div><b>${esc(p.nome)}</b><div class="mini">Entra com o código do dia</div></div>
     <select aria-label="Função"><option value="representante"${p.papel==='representante'?' selected':''}>Representante de sala</option><option value="secretaria"${p.papel==='secretaria'?' selected':''}>Secretária</option></select>
     <div class="chk"${p.papel==='representante'?'':' hidden'}>${S.classes.map(c=>`<label><input type="checkbox" value="${esc(c.id)}"${(p.classes||[]).includes(c.id)?' checked':''}>${esc(c.nome)}</label>`).join('')}</div>
     <p class="mini err" hidden style="color:var(--wtx);margin:0">Escolha pelo menos uma sala.</p>
-    <div class="row"><button class="btn main sm" data-salvar>Salvar</button><button class="btn sm" data-remover>Remover</button></div></div>`).join('')||'<p class="mini">Ninguém ainda.</p>';
+    <div class="row"><button class="btn main sm" data-salvar>Salvar</button><button class="btn sm perigo" data-remover>Remover</button></div></div>`).join('')||'<p class="mini">Ninguém ainda.</p>';
 }
 function refPessoas(){
   const sl=$('#sls');if(!sl)return;
@@ -913,12 +1125,12 @@ function desenharHoje(){
     return;
   }
   const lista=pess.filter(p=>atv.has(p.user_id)),fora=pess.filter(p=>!atv.has(p.user_id));
-  el.innerHTML=`<div class="fechada" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)"><span>Os códigos valem até <b>${hora(H.dia.encerra_em)}</b></span><span class="row"><button class="btn sm" id="mudarH">Mudar horário</button><button class="btn sm" id="encerrar">Encerrar agora</button></span></div>
+  el.innerHTML=`<div class="fechada" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)"><span>Os códigos valem até <b>${hora(H.dia.encerra_em)}</b></span><span class="row"><button class="btn sm" id="mudarH">Mudar horário</button><button class="btn sm perigo" id="encerrar">Encerrar agora</button></span></div>
    <div class="cods">${lista.map(p=>{const c=atv.get(p.user_id),k=g[p.user_id];return `<div class="codc" data-u="${esc(p.user_id)}">
      <div class="ct"><b>${esc(p.nome)}</b><small>${esc(funcao(p))}</small></div>
      <div class="num">${k?esc(k):'••••'}</div>
      <p class="mini st">${c.usado_em?'<span class="tag">Entrou às '+hora(c.usado_em)+'</span>':'<span class="tag mid">Ainda não entrou</span>'}${k?'':'<br>Este código foi gerado em outro aparelho. Toque em “Novo código” para ver um aqui.'}</p>
-     <div class="row">${k?`<a class="btn ok sm" target="_blank" rel="noopener" href="${esc(linkZap(p,k))}">Enviar no WhatsApp</a>`:''}<button class="btn sm" data-novo>Novo código</button><button class="btn sm" data-cancelar>Desativar</button></div></div>`}).join('')||'<div class="vazio">Nenhum código ativo.</div>'}</div>
+     <div class="row">${k?`<a class="btn main sm zap" target="_blank" rel="noopener" href="${esc(linkZap(p,k))}">${ico('zap')}Enviar no WhatsApp</a>`:''}<button class="btn sm" data-novo>${ico('novo')}Novo código</button><button class="btn sm perigo" data-cancelar>${ico('ban')}Desativar</button></div></div>`}).join('')||'<div class="vazio">Nenhum código ativo.</div>'}</div>
    ${fora.length?`<div class="box"><h2>Chegou mais alguém?</h2>${fora.map(p=>`<div class="row" data-u="${esc(p.user_id)}" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span><b>${esc(p.nome)}</b> <span class="mini">· ${esc(funcao(p))}</span></span><button class="btn sm" data-novo>Gerar código</button></div>`).join('')}</div>`:''}
    <p class="mini">Cada código funciona só no primeiro celular que entrar com ele. Se a pessoa trocar de celular, toque em “Novo código”.</p>`;
 }
